@@ -29,6 +29,12 @@ the [source code](https://github.com/Forest-Modelling-Lab/3D-CMCC-FEM),
 then use `install_model("path/to/executable")` or
 `options(R3DFEM.exe = "path/to/executable")`.
 
+[`model_info()`](https://vangielia.github.io/R3DFEM/reference/model_info.md)
+shows which executable is used, with its build and compilation date. The
+executables of the versions 5.6 and 5.7 both write “v.5.606” (also in
+the names of the output folders): the build and the compilation date
+tell them apart.
+
 The vignettes are
 [online](https://vangielia.github.io/R3DFEM/articles/). To install them
 with the package, knitr and rmarkdown must be installed first (otherwise
@@ -71,7 +77,7 @@ The vignettes describe the whole workflow and the input files:
 
 | Task | Functions |
 |----|----|
-| Install the model | [`install_model()`](https://vangielia.github.io/R3DFEM/reference/install_model.md), [`model_path()`](https://vangielia.github.io/R3DFEM/reference/install_model.md), [`model_available()`](https://vangielia.github.io/R3DFEM/reference/install_model.md) |
+| Install the model | [`install_model()`](https://vangielia.github.io/R3DFEM/reference/install_model.md), [`model_path()`](https://vangielia.github.io/R3DFEM/reference/install_model.md), [`model_available()`](https://vangielia.github.io/R3DFEM/reference/install_model.md), [`model_info()`](https://vangielia.github.io/R3DFEM/reference/model_info.md) |
 | Prepare the inputs | [`setup_inputs()`](https://vangielia.github.io/R3DFEM/reference/setup_inputs.md), [`make_stand()`](https://vangielia.github.io/R3DFEM/reference/make_stand.md), [`make_meteo()`](https://vangielia.github.io/R3DFEM/reference/make_meteo.md), [`make_co2()`](https://vangielia.github.io/R3DFEM/reference/make_co2.md), [`make_soil()`](https://vangielia.github.io/R3DFEM/reference/make_soil.md), [`make_topo()`](https://vangielia.github.io/R3DFEM/reference/make_topo.md), [`make_management()`](https://vangielia.github.io/R3DFEM/reference/make_management.md) |
 | Inputs from European datasets | [`make_meteo_EOBS()`](https://vangielia.github.io/R3DFEM/reference/make_meteo_EOBS.md) (E-OBS 30.0 and 29.0), [`make_soil_ISRIC()`](https://vangielia.github.io/R3DFEM/reference/make_soil_ISRIC.md) (SoilGrids) |
 | Species parameters (v. 5.7) | [`list_species()`](https://vangielia.github.io/R3DFEM/reference/list_species.md), [`species_file()`](https://vangielia.github.io/R3DFEM/reference/list_species.md), [`copy_species()`](https://vangielia.github.io/R3DFEM/reference/list_species.md), [`read_species()`](https://vangielia.github.io/R3DFEM/reference/read_species.md), [`set_species_param()`](https://vangielia.github.io/R3DFEM/reference/read_species.md) |
@@ -202,6 +208,8 @@ Have fun and have a nice modeling day!!!
   [`model_path()`](https://vangielia.github.io/R3DFEM/reference/install_model.md)
   [`model_available()`](https://vangielia.github.io/R3DFEM/reference/install_model.md)
   : Install and locate the 3D-CMCC-FEM executable
+- [`model_info()`](https://vangielia.github.io/R3DFEM/reference/model_info.md)
+  : Information on the installed 3D-CMCC-FEM executable
 - [`run_3DCMCCFEM()`](https://vangielia.github.io/R3DFEM/reference/run_3DCMCCFEM.md)
   : Run the 3D-CMCC-FEM model (version 5.7)
 - [`run_batch()`](https://vangielia.github.io/R3DFEM/reference/run_batch.md)

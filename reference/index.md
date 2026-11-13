@@ -6,6 +6,8 @@
   [`model_path()`](https://vangielia.github.io/R3DFEM/reference/install_model.md)
   [`model_available()`](https://vangielia.github.io/R3DFEM/reference/install_model.md)
   : Install and locate the 3D-CMCC-FEM executable
+- [`model_info()`](https://vangielia.github.io/R3DFEM/reference/model_info.md)
+  : Information on the installed 3D-CMCC-FEM executable
 - [`run_3DCMCCFEM()`](https://vangielia.github.io/R3DFEM/reference/run_3DCMCCFEM.md)
   : Run the 3D-CMCC-FEM model (version 5.7)
 - [`run_batch()`](https://vangielia.github.io/R3DFEM/reference/run_batch.md)
