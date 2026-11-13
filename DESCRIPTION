@@ -1,6 +1,6 @@
 Package: R3DFEM
 Title: R Wrapper for the 3D-CMCC-FEM Forest Model (Version 5.7)
-Version: 0.2.1
+Version: 0.2.2
 Authors@R: c(
     person(given= "Elia",family= "Vangi",email = "elia.vangi@isafom.cnr.it", role = c("aut", "cre"),
            comment = c(ORCID = "https://orcid.org/0000-0002-9772-2258")),

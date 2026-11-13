@@ -124,3 +124,77 @@ model_available <- function() {
   if (length(candidates) == 0) return(NULL)
   normalizePath(candidates[1], winslash = "/")
 }
+
+#' Information on the installed 3D-CMCC-FEM executable
+#'
+#' \code{model_info} tells which executable is used by
+#' \code{\link{run_3DCMCCFEM}}: its path, checksum, the build it corresponds to
+#' and the compilation date written in the binary. The executables of the
+#' versions 5.6 and 5.7 both report the internal version string "v.5.606"
+#' (also in the name of the output folders and in the outputs): the checksum and
+#' the compilation date tell them apart. The executable of the version 5.6 does
+#' not write the output of the management (annual_man) and does not read the
+#' parameter CONV_VOL_FACTOR: if these are missing, check the executable used.
+#'
+#' @param path Character: path of the executable. Default to the one used by
+#'   the package (\code{\link{model_path}}).
+#'
+#' @return Invisibly, a list with \code{path}, \code{md5}, \code{size}
+#'   (bytes), \code{build} (the known build matching the checksum, or
+#'   "unknown"), \code{version_string} and \code{compiled} (as written in the
+#'   binary) and \code{conv_vol_factor} (TRUE if the executable reads the
+#'   parameter CONV_VOL_FACTOR, required from the version 5.7). The information
+#'   is also printed.
+#' @seealso \code{\link{install_model}}
+#' @examples
+#' \dontrun{
+#' model_info()
+#' }
+#' @export
+model_info <- function(path = model_path()) {
+  stopifnot("path must be a character vector of length 1" = check_char(path))
+  if (!file.exists(path)) stop("File not found: ", path)
+  bin <- readBin(path, "raw", file.size(path))
+  md5 <- unname(tools::md5sum(path))
+  known <- .known_builds()
+  info <- list(path = normalizePath(path, winslash = "/"),
+               md5 = md5,
+               size = file.size(path),
+               build = if (md5 %in% names(known)) known[[md5]] else "unknown",
+               version_string = .version_token(.binary_text(bin, "Module) v.")),
+               compiled = .binary_text(bin, "compiled using "),
+               conv_vol_factor = length(grepRaw("CONV_VOL_FACTOR", bin, fixed = TRUE)) != 0)
+  message("Executable:      ", info$path,
+          "\nBuild:           ", info$build,
+          "\nMD5:             ", info$md5,
+          "\nVersion string:  ", info$version_string,
+          if (!is.na(info$version_string) && info$version_string == "v.5.606") " (written by the builds of 5.6 and 5.7)",
+          "\nCompiled:        ", info$compiled,
+          "\nCONV_VOL_FACTOR: ", if (info$conv_vol_factor) "read (version 5.7)" else "not read (version 5.6 or older)")
+  invisible(info)
+}
+
+# builds of the executable known by the package (MD5 -> description)
+.known_builds <- function() {
+  c("85f02e4f154c9e10de80c7b243750846" = "3D-CMCC-FEM 5.7, Windows, September 2025 (GitHub release model-5.7)",
+    "f365a2c229435a1fad21792905ba0e4a" = "3D-CMCC-FEM 5.6, Windows, October 2024 (R3DFEM 0.1.0)")
+}
+
+# text written in a binary after a marker, up to the end of the line (NA if the
+# marker is not found)
+.binary_text <- function(bin, marker) {
+  pos <- grepRaw(marker, bin, fixed = TRUE)
+  if (length(pos) == 0) return(NA_character_)
+  from <- pos[1] + nchar(marker, type = "bytes")
+  chunk <- bin[from:min(length(bin), from + 199)]
+  end <- which(chunk %in% as.raw(c(0, 10, 13)))
+  if (length(end) != 0) chunk <- chunk[seq_len(end[1] - 1)]
+  trimws(rawToChar(chunk))
+}
+
+# version number at the start of a text ("5.606 has been ..." -> "v.5.606")
+.version_token <- function(text) {
+  if (is.na(text)) return(NA_character_)
+  token <- regmatches(text, regexpr("^[0-9.]+", text))
+  if (length(token) == 0) NA_character_ else paste0("v.", sub("[.]$", "", token))
+}

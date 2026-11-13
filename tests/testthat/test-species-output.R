@@ -89,3 +89,28 @@ test_that("model executable is found through the options", {
   withr::local_options(R3DFEM.exe = fake)
   expect_equal(model_path(), normalizePath(fake, winslash = "/"))
 })
+
+test_that("model_info reads the build of the executable", {
+  fake <- withr::local_tempfile(fileext = ".exe")
+  txt <- c("abc", "FEM (Forest Ecosystem Module)", "#3D (Three Dimensional) CMCC (Coupled Model Carbon Cycle) FEM (Forest Ecosystem Module) v.5.606",
+           "#compiled using GNU C 8.1.0 on Sep 16 2025 at 18:18:41", "CONV_VOL_FACTOR", "end")
+  writeBin(c(as.raw(c(0, 1, 2)), charToRaw(paste(txt, collapse = "\n")), as.raw(0)), fake)
+  info <- suppressMessages(model_info(fake))
+  expect_equal(info$version_string, "v.5.606")
+  expect_equal(info$compiled, "GNU C 8.1.0 on Sep 16 2025 at 18:18:41")
+  expect_true(info$conv_vol_factor)
+  expect_equal(info$build, "unknown")
+  expect_message(model_info(fake), "Compiled")
+  writeBin(as.raw(1:50), fake)
+  info <- suppressMessages(model_info(fake))
+  expect_true(is.na(info$compiled))
+  expect_false(info$conv_vol_factor)
+  expect_error(model_info("not_a_file.exe"), "not found")
+})
+
+test_that("model_info recognises the installed 5.7 executable", {
+  skip_if_no_model()
+  info <- suppressMessages(model_info())
+  expect_true(info$conv_vol_factor)
+  expect_match(info$build, "5[.]7|unknown")
+})

@@ -6,6 +6,7 @@ reference:
 - title: Model
   contents:
   - install_model
+  - model_info
   - run_3DCMCCFEM
   - run_batch
   - param_sensitivity

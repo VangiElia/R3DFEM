@@ -27,6 +27,10 @@ The executable available for download runs only on Windows. On Linux and macOS c
 model from the [source code](https://github.com/Forest-Modelling-Lab/3D-CMCC-FEM), then use
 `install_model("path/to/executable")` or `options(R3DFEM.exe = "path/to/executable")`.
 
+`model_info()` shows which executable is used, with its build and compilation date. The
+executables of the versions 5.6 and 5.7 both write "v.5.606" (also in the names of the output
+folders): the build and the compilation date tell them apart.
+
 The vignettes are [online](https://vangielia.github.io/R3DFEM/articles/). To install them
 with the package, knitr and rmarkdown must be installed first (otherwise `R CMD build`
 fails right after "checking DESCRIPTION meta-information"):
@@ -60,7 +64,7 @@ The vignettes describe the whole workflow and the input files:
 
 | Task | Functions |
 |---|---|
-| Install the model | `install_model()`, `model_path()`, `model_available()` |
+| Install the model | `install_model()`, `model_path()`, `model_available()`, `model_info()` |
 | Prepare the inputs | `setup_inputs()`, `make_stand()`, `make_meteo()`, `make_co2()`, `make_soil()`, `make_topo()`, `make_management()` |
 | Inputs from European datasets | `make_meteo_EOBS()` (E-OBS 30.0 and 29.0), `make_soil_ISRIC()` (SoilGrids) |
 | Species parameters (v. 5.7) | `list_species()`, `species_file()`, `copy_species()`, `read_species()`, `set_species_param()` |

@@ -1,3 +1,11 @@
+# R3DFEM 0.2.2
+
+* New `model_info()`: path, checksum, build and compilation date of the model
+  executable. The executables of the versions 5.6 and 5.7 both report the internal
+  version string "v.5.606" (also in the names of the output folders): `model_info()`
+  tells them apart. The executable of the 5.6 does not write the management
+  output (annual_man), which helps to recognise it.
+
 # R3DFEM 0.2.1
 
 * plotrix is now a mandatory dependency (Imports): `plot_soil_3DFEM()` no
